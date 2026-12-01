@@ -1,0 +1,183 @@
+<script>
+// TASK 1
+
+var studentName = "Arun";
+
+let score = 50;
+score = 75;
+
+const course = "JavaScript";
+
+console.log(studentName);
+console.log(score);
+console.log(course);
+
+try {
+    course = "React";
+} catch (error) {
+    console.log(error.name + ": " + error.message);
+}
+
+
+// TASK 2
+
+function checkScope() {
+    if (true) {
+        var first = 10;
+        let second = 20;
+        const third = 30;
+    }
+
+    console.log("first:", first);
+
+    try {
+        console.log("second:", second);
+    } catch (error) {
+        console.log(error.name);
+    }
+
+    try {
+        console.log("third:", third);
+    } catch (error) {
+        console.log(error.name);
+    }
+}
+
+checkScope();
+
+
+// TASK 3
+
+let marks = 80;
+
+function showMarks() {
+    let marks = 95;
+    console.log("Inside function:", marks);
+}
+
+showMarks();
+
+console.log("Outside function:", marks);
+
+
+// TASK 4
+
+let status;
+
+let marks1 = 65;
+
+if (marks1 >= 50) {
+    status = "Pass";
+} else {
+    status = "Fail";
+}
+
+console.log("65:", status);
+
+let marks2 = 35;
+
+if (marks2 >= 50) {
+    status = "Pass";
+} else {
+    status = "Fail";
+}
+
+console.log("35:", status);
+
+
+// TASK 5
+
+function checkAge(age) {
+    if (age < 18) {
+        console.log("Not eligible");
+        return;
+    }
+
+    console.log("Eligible");
+}
+
+checkAge(16);
+checkAge(21);
+
+
+// TASK 6
+
+function createCounter() {
+    let count = 10;
+
+    return function () {
+        count++;
+        console.log(count);
+    };
+}
+
+const firstCounter = createCounter();
+const secondCounter = createCounter();
+
+firstCounter();
+firstCounter();
+secondCounter();
+firstCounter();
+
+
+// TASK 7
+
+let total = 100;
+
+total += 50;
+console.log(total);
+
+console.log(total++);
+console.log(total);
+console.log(++total);
+
+
+// TASK 8
+
+let result = true + 10;
+
+console.log(result);
+console.log(typeof result);
+
+result += "Ten";
+
+console.log(result);
+console.log(typeof result);
+
+
+// TASK 9
+
+let enteredPin = "1234";
+let savedPin = 1234;
+
+console.log(enteredPin == savedPin);
+console.log(enteredPin === savedPin);
+
+enteredPin = Number(enteredPin);
+
+console.log(enteredPin === savedPin);
+
+
+// TASK 10
+
+let values = [null, 0, "", "JavaScript"];
+
+for (let value of values) {
+    if (!value) {
+        console.log(value, "Falsy");
+    } else {
+        console.log(value, "Truthy");
+    }
+}
+
+console.log("\nStrict Null Check");
+
+for (let value of values) {
+    if (value === null) {
+        console.log(value, "Value is null");
+    } else {
+        console.log(value, "Not null");
+    }
+}
+</script>
+
