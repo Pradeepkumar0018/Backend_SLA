@@ -1,0 +1,146 @@
+<script>
+    
+// TASK 1:
+
+let arr1 = [10, 20, 30];
+
+for (let i = 0; i < arr1.length; i++) {
+    console.log(arr1[i]);
+}
+
+
+// TASK 2: 
+
+let arr2 = [5, 10, 15];
+let sum = 0;
+
+for (let i = 0; i < arr2.length; i++) {
+    sum += arr2[i];
+}
+
+console.log(sum);
+
+
+// TASK 3:
+
+let arr3 = [1, 2, 3, 4, 5, 6];
+
+for (let i = 0; i < arr3.length; i++) {
+    if (arr3[i] % 2 === 0) {
+        console.log(arr3[i]);
+    }
+}
+
+
+// TASK 4: 
+
+let arr4 = [5, 12, 8, 20, 10];
+let count = 0;
+
+for (let i = 0; i < arr4.length; i++) {
+    if (arr4[i] > 10) {
+        count++;
+    }
+}
+
+console.log(count);
+
+
+// TASK 5: 
+
+let arr5 = [2, 4, 6];
+let doubled = [];
+
+for (let i = 0; i < arr5.length; i++) {
+    doubled[doubled.length] = arr5[i] * 2;
+}
+
+console.log(doubled);
+
+
+// TASK 6: 
+
+let arr6 = [5, -2, 0, 8, -4, 0];
+
+let positive = 0;
+let negative = 0;
+let zeros = 0;
+
+for (let i = 0; i < arr6.length; i++) {
+    if (arr6[i] > 0) {
+        positive++;
+    }
+    else if (arr6[i] < 0) {
+        negative++;
+    }
+    else {
+        zeros++;
+    }
+}
+
+console.log("Positive:", positive);
+console.log("Negative:", negative);
+console.log("Zeros:", zeros);
+
+
+// TASK 7: 
+
+let arr7 = [10, 15, 20, 25, 30, 35];
+let odd = [];
+
+for (let i = 0; i < arr7.length; i++) {
+    if (arr7[i] % 2 !== 0) {
+        odd[odd.length] = arr7[i];
+    }
+}
+
+console.log(odd);
+
+
+// TASK 8: 
+
+let arr8 = [10, 20, 30, 20, 40];
+let target = 20;
+let index = -1;
+
+for (let i = 0; i < arr8.length; i++) {
+    if (arr8[i] === target) {
+        index = i;
+    }
+}
+
+console.log(index);
+
+
+// TASK 9: 
+
+let arr9 = [10, 20, 30, 40];
+let reverse = [];
+
+for (let i = arr9.length - 1; i >= 0; i--) {
+    reverse[reverse.length] = arr9[i];
+}
+
+console.log(reverse);
+
+
+// TASK 10: 
+
+let arr10 = [8, 3, 1, 1, 2, 5];
+
+let smallest = Infinity;
+let secondSmallest = Infinity;
+
+for (let i = 0; i < arr10.length; i++) {
+    if (arr10[i] < smallest) {
+        secondSmallest = smallest;
+        smallest = arr10[i];
+    }
+    else if (arr10[i] > smallest && arr10[i] < secondSmallest) {
+        secondSmallest = arr10[i];
+    }
+}
+
+console.log(secondSmallest);
+
+</script>
