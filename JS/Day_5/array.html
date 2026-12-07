@@ -1,0 +1,102 @@
+<script>
+
+// Course array
+
+const objarr = [
+    { name: "react", price: 4000 },
+    { name: "JS", price: 5000 },
+    { name: "Node", price: 36000 },
+    { name: "HTML", price: 38000 },
+    { name: "CSS", price: 7000 }
+];
+
+
+// 1. forEach() - Print multiples of 3
+
+let numbers = [3, 5, 9, 10, 12, 14];
+
+numbers.forEach((num) => {
+    if (num % 3 === 0) {
+        console.log(num);
+    }
+});
+
+
+// 2. map() - Extract course names
+
+let courseNames = objarr.map((course) => course.name);
+
+console.log(courseNames);
+
+
+// 3. find() - First course above 30000
+
+let expensiveCourse = objarr.find((course) => course.price > 30000);
+
+console.log(expensiveCourse);
+
+
+// 4. filter() - Courses priced at 7000 or less
+
+let affordableCourses = objarr.filter((course) => course.price <= 7000);
+
+console.log(affordableCourses);
+
+
+// 5. reduce() - Total and average price
+
+let total = objarr.reduce((sum, course) => sum + course.price, 0);
+
+let average = total / objarr.length;
+
+console.log("Total:", total);
+console.log("Average:", average);
+
+
+// 6. find() and filter() - First match and all matches
+
+let firstMatch = objarr.find((course) => course.price >= 5000 && course.price <= 10000);
+
+let allMatches = objarr.filter((course) => course.price >= 5000 && course.price <= 10000);
+
+console.log(firstMatch);
+console.log(allMatches);
+
+
+// 7. Shopping Cart Bill
+
+const cart = [
+    { name: "Keyboard", price: 800, quantity: 2 },
+    { name: "Mouse", price: 500, quantity: 0 },
+    { name: "Headset", price: 1200, quantity: 1 }
+];
+
+let selectedProducts = cart.filter((product) => product.quantity > 0);
+
+let productDetails = selectedProducts.map((product) => {
+    return {
+        name: product.name,
+        subtotal: product.price * product.quantity
+    };
+});
+
+console.log(productDetails);
+
+let finalBill = productDetails.reduce((total, product) => total + product.subtotal, 0);
+
+console.log("Final Bill:", finalBill);
+
+
+// 8. map() - Fix callback and forEach()
+
+const marks = [45, 60, 75];
+
+const updatedMarks = marks.map((mark) => mark + 5);
+
+console.log(updatedMarks);
+
+updatedMarks.forEach((mark) => {
+    console.log(mark);
+});
+
+</script>
