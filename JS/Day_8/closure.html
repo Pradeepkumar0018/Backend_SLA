@@ -1,0 +1,101 @@
+<script>
+
+// Task 1 - Greeting Message (Callback)
+
+function greeting(username, callback) {
+    callback(username);
+}
+
+function welcome(name) {
+    console.log(`Hello ${name}, Welcome to JavaScript!`);
+}
+
+greeting("Mukund", welcome);
+
+
+// Task 2 - Counter (Closure)
+
+function counter() {
+    let count = 0;
+
+    return function() {
+        count++;
+        console.log(count);
+    };
+}
+
+let result = counter();
+
+result();
+result();
+result();
+result();
+result();
+
+
+// Task 3 - Odd or Even (Promise)
+
+function checkNumber(num) {
+    return new Promise((resolve, reject) => {
+        if (num % 2 === 0) {
+            resolve("Even Number");
+        } else {
+            reject("Odd Number");
+        }
+    });
+}
+
+checkNumber(10)
+    .then((result) => console.log(result))
+    .catch((error) => console.log(error));
+
+checkNumber(7)
+    .then((result) => console.log(result))
+    .catch((error) => console.log(error));
+
+
+// Task 4 - Delayed Message (Async/Await)
+
+function getData() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("Data Received Successfully");
+        }, 3000);
+    });
+}
+
+async function displayData() {
+    console.log("Loading...");
+
+    let result = await getData();
+
+    console.log(result);
+    console.log("Process Completed");
+}
+
+displayData();
+
+
+// Task 5 - Fetch User Details (Fetch API)
+
+async function getUsers() {
+    try {
+        let response = await fetch("https://jsonplaceholder.typicode.com/users");
+
+        let users = await response.json();
+
+        users.forEach((user) => {
+            console.log("Name  : " + user.name);
+            console.log("Email : " + user.email);
+            console.log("City  : " + user.address.city);
+            console.log("----------------------");
+        });
+
+    } catch (error) {
+        console.log("Error:", error);
+    }
+}
+
+getUsers();
+
+</script>
