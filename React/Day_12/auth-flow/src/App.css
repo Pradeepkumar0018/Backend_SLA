@@ -1,0 +1,16 @@
+.page { width: min(100% - 32px, 460px); margin: 64px auto; }
+.card { padding: 32px; background: #191919; border: 1px solid #343434; border-radius: 18px; box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+.eyebrow { margin: 0 0 10px; color: #ff4545; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -.04em; color: #fff; }
+.subtitle { margin: 0 0 24px; color: #b7b7b7; }
+form { display: grid; gap: 16px; }
+.field { display: grid; gap: 7px; color: #e5e5e5; font-size: 14px; font-weight: 650; }
+.field input { width: 100%; padding: 13px 14px; border: 1px solid #444; border-radius: 10px; color: #fff; background: #101010; outline: none; }
+.field input:focus { border-color: #ef3038; box-shadow: 0 0 0 3px rgba(239,48,56,.18); }
+button, .button-link { display: inline-block; margin-top: 4px; padding: 13px 18px; border: 0; border-radius: 10px; background: #d71920; color: white; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+button:hover, .button-link:hover { background: #f12a32; }
+.switch { margin: 20px 0 0; color: #b7b7b7; font-size: 14px; text-align: center; }
+a { color: #ff5259; font-weight: 650; }
+.error { margin: 0; color: #ff777d; font-size: 14px; }
+.dashboard .button-link { margin-top: 5px; }
+@media (max-width: 520px) { .page { margin: 24px auto; } .card { padding: 24px 20px; } }
