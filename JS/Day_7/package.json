@@ -1,0 +1,11 @@
+{
+  "name": "backend-day_7-array-methods",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --open /array.html"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
