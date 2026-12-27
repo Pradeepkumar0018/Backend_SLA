@@ -29,7 +29,7 @@ const stringify = value => {
   try { const json = JSON.stringify(value, null, 2); return json === undefined ? String(value) : json; }
   catch { return String(value); }
 };
-function render(){ output.textContent = lines.length ? lines.join("\\n") : "The task ran without console output."; }
+function render(){ output.textContent = lines.length ? lines.join("\n") : "The task ran without console output."; }
 for (const method of ["log","info","warn","error","table"]) {
   console[method] = (...values) => { lines.push(values.map(stringify).join(" ")); render(); };
 }
