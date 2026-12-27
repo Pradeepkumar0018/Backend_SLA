@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Callback functions · JavaScript task</title>
+<style>
+:root{color-scheme:dark;--bg:#09111f;--panel:#111c2f;--edge:#27354d;--muted:#94a3b8;--text:#e8eef7;--cyan:#65e4e2;--lime:#baf07a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 0%,#182a42,transparent 40%),var(--bg);color:var(--text);font:15px/1.55 ui-sans-serif,system-ui,sans-serif}.wrap{max-width:920px;margin:0 auto;padding:48px 22px}.eyebrow{color:var(--cyan);font:11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:10px 0 8px;letter-spacing:-.035em}.note{color:var(--muted);margin:0 0 28px}.panel{background:linear-gradient(145deg,#121d31,#0d1728);border:1px solid var(--edge);border-radius:16px;overflow:hidden}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--edge)}.bar strong{font-size:13px}.pill{font:10px ui-monospace,monospace;color:var(--lime);border:1px solid #45613b;border-radius:999px;padding:4px 8px}pre{margin:0;min-height:220px;padding:18px;white-space:pre-wrap;overflow:auto;color:#d9e4f2;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.empty{color:var(--muted)}@media(max-width:600px){.wrap{padding:32px 15px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">Backend JavaScript · Day 6</div>
+<h1>Callback functions</h1>
+<p class="note">The task is running in this page. Console output appears below.</p>
+<section class="panel" aria-live="polite">
+<div class="bar"><strong>Task output</strong><span class="pill">RUNNING</span></div>
+<pre id="output"><span class="empty">Running the exercise…</span></pre>
+</section>
+</main>
+<script>
+const output = document.getElementById("output");
+const lines = [];
+const stringify = value => {
+  if (typeof value === "string") return value;
+  if (typeof value === "undefined") return "undefined";
+  if (value instanceof Error) return value.name + ": " + value.message;
+  try { const json = JSON.stringify(value, null, 2); return json === undefined ? String(value) : json; }
+  catch { return String(value); }
+};
+function render(){ output.textContent = lines.length ? lines.join("\n") : "The task ran without console output."; }
+for (const method of ["log","info","warn","error","table"]) {
+  console[method] = (...values) => { lines.push(values.map(stringify).join(" ")); render(); };
+}
+window.addEventListener("error", event => { lines.push("Error: " + event.message); render(); });
+</script>
+<script>
+//     const bankAccount = (initialBalance) => {
+//     let balance = initialBalance;
+
+//     const deposit = (amount, callback) => {
+//         balance += amount;
+//         callback("Amount Deposited: " + amount);
+//     };
+
+//     const withdraw = (amount, callback) => {
+//         if (amount > balance) {
+//             callback("Insufficient Balance");
+//         } else {
+//             balance -= amount;
+//             callback("Amount Withdrawn: " + amount);
+//         }
+//     };
+
+//     const showBalance = (callback) => {
+//         callback("Current Balance: " + balance);
+//     };
+
+//     const showAccount = (callback) => {
+//         callback({
+//             accountHolder: "Pradeep",
+//             balance: balance
+//         });
+//     };
+
+//     return {
+//         deposit,
+//         withdraw,
+//         showBalance,
+//         showAccount
+//     };
+// };
+
+// const account = bankAccount(1000);
+
+// const display = (data) => {
+//     console.log(data);
+// };
+
+// account.showBalance(display);
+
+// account.deposit(3000, display);
+
+// account.withdraw(500, display);
+
+// account.showBalance(display);
+
+// account.showAccount(display);
+
+  //Async 
+
+    const dataGet = async()
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "backend-day_8-closures",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --open /runner.html"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

@@ -1,64 +1,32 @@
 <script>
+const bankAccount = (initialBalance) => {
+  let balance = initialBalance;
 
-//     const bankAccount = (initialBalance) => {
-//     let balance = initialBalance;
+  const deposit = (amount, callback) => {
+    balance += amount;
+    callback("Amount deposited: " + amount);
+  };
 
-//     const deposit = (amount, callback) => {
-//         balance += amount;
-//         callback("Amount Deposited: " + amount);
-//     };
+  const withdraw = (amount, callback) => {
+    if (amount > balance) {
+      callback("Insufficient balance");
+    } else {
+      balance -= amount;
+      callback("Amount withdrawn: " + amount);
+    }
+  };
 
-//     const withdraw = (amount, callback) => {
-//         if (amount > balance) {
-//             callback("Insufficient Balance");
-//         } else {
-//             balance -= amount;
-//             callback("Amount Withdrawn: " + amount);
-//         }
-//     };
+  const showBalance = (callback) => {
+    callback("Current balance: " + balance);
+  };
 
-//     const showBalance = (callback) => {
-//         callback("Current Balance: " + balance);
-//     };
+  const display = (message) => console.log(message);
+  return { deposit, withdraw, showBalance };
+};
 
-//     const showAccount = (callback) => {
-//         callback({
-//             accountHolder: "Pradeep",
-//             balance: balance
-//         });
-//     };
-
-//     return {
-//         deposit,
-//         withdraw,
-//         showBalance,
-//         showAccount
-//     };
-// };
-
-// const account = bankAccount(1000);
-
-// const display = (data) => {
-//     console.log(data);
-// };
-
-// account.showBalance(display);
-
-// account.deposit(3000, display);
-
-// account.withdraw(500, display);
-
-// account.showBalance(display);
-
-// account.showAccount(display);
-
-  //Async 
-
-    const dataGet = async()
-    
-
-
-
-
-
+const account = bankAccount(1000);
+account.showBalance(console.log);
+account.deposit(3000, console.log);
+account.withdraw(500, console.log);
+account.showBalance(console.log);
 </script>
