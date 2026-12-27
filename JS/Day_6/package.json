@@ -1,0 +1,11 @@
+{
+  "name": "backend-day_6-callback-functions",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --open /callback.html"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
